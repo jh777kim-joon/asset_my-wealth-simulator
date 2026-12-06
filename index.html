@@ -49,6 +49,7 @@ h1 em{font-style:normal;color:var(--gold)}
 
 .grid{display:grid;grid-template-columns:330px 1fr;gap:18px;align-items:start}
 @media(max-width:920px){.grid{grid-template-columns:1fr}}
+.grid>*{min-width:0}
 .panel{
   background:linear-gradient(180deg,var(--panel),var(--panel-2));
   border:1px solid var(--line);border-radius:14px;padding:20px 20px 16px;
@@ -89,6 +90,8 @@ input[type=range]::-moz-range-thumb{
 }
 .ctrl-range{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--txt-3);margin-top:4px}
 .divider{height:1px;background:var(--line);margin:16px 0}
+.chk{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--txt-2);margin-bottom:14px;cursor:pointer}
+.chk input{accent-color:var(--gold);width:15px;height:15px}
 .assume{
   font-size:10.5px;color:var(--txt-3);line-height:1.7;border-left:2px solid var(--txt-3);
   padding-left:10px;margin-top:12px;
@@ -109,6 +112,15 @@ input[type=range]::-moz-range-thumb{
 .banner.b-fi .b-main b{color:var(--teal)}
 .banner.b-fi.fail .b-main b{color:var(--red)}
 .banner .b-sub{font-size:10.5px;color:var(--txt-2);margin-top:3px}
+.banner.b-pen{grid-column:1/-1;background:rgba(91,141,239,0.09);border-color:rgba(91,141,239,0.32)}
+.banner.b-pen .b-main b{color:var(--blue)}
+.pen-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:9px}
+@media(max-width:680px){.pen-grid{grid-template-columns:1fr 1fr}}
+.pen-cell{background:rgba(255,255,255,0.03);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-width:0}
+.pen-cell .l{font-size:10px;color:var(--txt-3)}
+.pen-cell .v{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--txt)}
+.pen-cell .n{font-size:10px;color:var(--txt-2)}
+.pen-cell .v.ok{color:var(--teal)} .pen-cell .v.bad{color:var(--red)}
 
 /* ── 차트 ── */
 .chart-box{position:relative;width:100%}
@@ -217,6 +229,12 @@ footer{
   </div>
 
   <div class="ctrl">
+    <div class="ctrl-head"><span class="ctrl-name">저축 지속 기간</span><span class="ctrl-val" id="vSaveY"></span></div>
+    <input type="range" id="rSaveY" min="1" max="20" step="1" value="10">
+    <div class="ctrl-range"><span>1년</span><span>10년</span><span>20년</span></div>
+  </div>
+
+  <div class="ctrl">
     <div class="ctrl-head"><span class="ctrl-name">자녀 교육비 (2명 합산, 연 5%↑)</span><span class="ctrl-val" id="vEdu"></span></div>
     <input type="range" id="rEdu" min="0" max="6000" step="500" value="3000">
     <div class="ctrl-range"><span>0</span><span>6,000만</span></div>
@@ -230,11 +248,68 @@ footer{
 
   <div class="ctrl">
     <div class="ctrl-head"><span class="ctrl-name">은퇴 후 월 생활비 (자립 기준)</span><span class="ctrl-val" id="vSpend"></span></div>
-    <input type="range" id="rSpend" min="300" max="1500" step="50" value="1000">
+    <input type="range" id="rSpend" min="300" max="1500" step="50" value="700">
     <div class="ctrl-range"><span>300만</span><span>1,500만</span></div>
   </div>
 
+  <div class="divider"></div>
+  <div class="panel-label">거주 주택 갈아타기 (집2 매도 → 작은 집 매수)</div>
+
+  <label class="chk" for="cMove"><input type="checkbox" id="cMove" checked> 집2를 팔고 더 작은 집으로 이사 (지역 무관)</label>
+
+  <div class="ctrl">
+    <div class="ctrl-head"><span class="ctrl-name">이사 연도</span><span class="ctrl-val" id="vMoveY"></span></div>
+    <input type="range" id="rMoveY" min="2028" max="2045" step="1" value="2032">
+    <div class="ctrl-range"><span>2028</span><span>2036</span><span>2045</span></div>
+  </div>
+
+  <div class="ctrl">
+    <div class="ctrl-head"><span class="ctrl-name">새 집 가격 (오늘 시세 기준)</span><span class="ctrl-val" id="vNewHome"></span></div>
+    <input type="range" id="rNewHome" min="50000" max="150000" step="5000" value="100000">
+    <div class="ctrl-range"><span>5억</span><span>10억</span><span>15억</span></div>
+  </div>
+
+  <div class="ctrl">
+    <div class="ctrl-head"><span class="ctrl-name">이사 거래 비용 (집2 매도가 대비)</span><span class="ctrl-val" id="vMoveCost"></span></div>
+    <input type="range" id="rMoveCost" min="0" max="10" step="0.5" value="4">
+    <div class="ctrl-range"><span>0%</span><span>중개·취득세·양도세</span><span>10%</span></div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="panel-label">은퇴 · 공적연금 (현재가치, 월)</div>
+
+  <div class="ctrl">
+    <div class="ctrl-head"><span class="ctrl-name">부부 은퇴 연도</span><span class="ctrl-val gold" id="vRet"></span></div>
+    <input type="range" id="rRet" min="2028" max="2040" step="1" value="2031">
+    <div class="ctrl-range"><span>2028</span><span>2034</span><span>2040</span></div>
+  </div>
+
+  <div class="ctrl">
+    <div class="ctrl-head"><span class="ctrl-name">본인 국민연금 (65세 정상수령 기준 월액)</span><span class="ctrl-val" id="vNp"></span></div>
+    <input type="range" id="rNp" min="0" max="300" step="10" value="150">
+    <div class="ctrl-range"><span>0</span><span>150만</span><span>300만</span></div>
+  </div>
+
+  <div class="ctrl">
+    <div class="ctrl-head"><span class="ctrl-name">국민연금 수령 개시 나이</span><span class="ctrl-val" id="vNpAge"></span></div>
+    <input type="range" id="rNpAge" min="60" max="65" step="1" value="65">
+    <div class="ctrl-range"><span>60세 (조기 −30%)</span><span>65세</span></div>
+  </div>
+
+  <div class="ctrl">
+    <div class="ctrl-head"><span class="ctrl-name">아내 사학연금 (정상 개시 기준 월액)</span><span class="ctrl-val" id="vTp"></span></div>
+    <input type="range" id="rTp" min="0" max="400" step="10" value="200">
+    <div class="ctrl-range"><span>0</span><span>200만</span><span>400만</span></div>
+  </div>
+
+  <div class="ctrl">
+    <div class="ctrl-head"><span class="ctrl-name">사학연금 수령 개시 나이</span><span class="ctrl-val" id="vTpAge"></span></div>
+    <input type="range" id="rTpAge" min="60" max="65" step="1" value="64">
+    <div class="ctrl-range"><span>60세</span><span>65세</span></div>
+  </div>
+
   <div class="assume" id="assumeBox"></div>
+  <div class="assume" id="penAssume"></div>
 </aside>
 
 <section>
@@ -248,6 +323,11 @@ footer{
       <div class="b-label">경제적 자립 — 월 생활비를 금융자산이 버는 시점</div>
       <div class="b-main" id="fiMain">—</div>
       <div class="b-sub" id="fiSub"></div>
+    </div>
+    <div class="banner b-pen" id="penBanner">
+      <div class="b-label">은퇴 후 현금흐름 — 국민연금 · 사학연금 · 금융자산 인출</div>
+      <div class="b-main" id="penMain">—</div>
+      <div class="pen-grid" id="penGrid"></div>
     </div>
   </div>
 
@@ -263,13 +343,16 @@ footer{
       <span><i class="dot" style="background:var(--blue)"></i>거주 부동산</span>
       <span><i class="dot" style="background:transparent;border:1px dashed var(--txt-3);height:1px;width:14px;margin-top:4px"></i>30·40·50억 목표선</span>
       <span><i class="dot" style="background:var(--red)"></i>집1 매각 이벤트</span>
+      <span><i class="dot" style="background:var(--gold);opacity:.6"></i>은퇴</span>
+      <span><i class="dot" style="background:var(--teal);opacity:.6"></i>이사</span>
+      <span><i class="dot" style="background:var(--blue);opacity:.6"></i>연금 개시</span>
     </div>
 
     <div class="targets" id="targets"></div>
   </div>
 
   <div class="panel" style="margin-top:14px;padding:18px 18px 10px">
-    <div class="panel-label">수익률별 도달 시점 비교 (순자산 기준 / 자립은 금융자산 기준)</div>
+    <div class="panel-label">수익률별 도달 시점 비교 (순자산 기준 / 자립은 금융자산 기준, 연금 반영)</div>
     <div class="table-wrap"><table id="cmpTable"></table></div>
   </div>
 </section>
@@ -278,7 +361,13 @@ footer{
 <footer>
   ※ 가정: 매각 전까지 부채 잔액 고정(이자·원리금은 생활비에서 충당), 매각 시점에 전 부채 일괄 상환, 자동차(테슬라 3,300만−할부 550만)는 감가 자산으로 시뮬레이션 제외.
   교육비는 연간 저축액에서 차감. 수익률은 세후 명목 기준이며 인플레이션 미반영 — 실질 기준이 필요하면 수익률에서 물가상승률을 빼서 해석할 것.
-  양도세는 1주택 비과세·일시적 2주택·중과 여부에 따라 0~30%+ 변동 가능, 반드시 세무사 확인 필요. 본 도구는 투자 권유가 아님.
+  양도세는 1주택 비과세·일시적 2주택·중과 여부에 따라 0~30%+ 변동 가능, 반드시 세무사 확인 필요. 본 도구는 투자 권유가 아님.<br>
+  ※ 은퇴·연금: 은퇴 연도부터 연간 저축이 멈추고, 월 생활비와 남은 교육비를 금융자산에서 인출하며, 연금이 개시되면 인출액이 그만큼 줄어듭니다. 연금 월액·생활비는 현재가치로 고정했으므로(연금은 물가연동), 수익률은 물가를 뺀 실질 수익률로 넣는 것이 정확합니다.
+  국민연금은 1969년 이후 출생자 정상 개시 65세, 조기수령 1년당 6% 감액(최대 5년). 사학연금은 퇴직 연도별 개시 나이(2027~29년 63세, 2030~32년 64세, 2033년 이후 65세), 조기수령 1년당 5% 감액, 퇴직수당 일시금은 미반영.
+  아내 출생 연도는 1983년으로 가정. 연금 월액은 국민연금공단 '내 연금 알아보기', 사학연금공단 예상연금 조회값으로 교체할 것.
+  '자립(연금 반영)' 필요 금융자산 = (월 생활비 − 연금 합계)의 25배 + 연금 개시 전까지 비는 연금액 합계.<br>
+  ※ 이사: 이사 연도에 집2를 매도하고 새 집을 매수하며, (집2 매도가 − 거래비용 − 새 집 가격)을 금융자산에 더합니다. 새 집 가격은 오늘 시세 기준으로 입력하면 이사 연도까지 부동산 상승률을 적용합니다. 양도세는 거래비용에 포함해 입력할 것.
+  저축: 연간 저축은 '저축 지속 기간'과 은퇴 연도 중 먼저 오는 시점까지만 이어집니다.
 </footer>
 </div>
 
@@ -290,10 +379,15 @@ footer{
   const HOME1 = 140000, HOME2 = 150000;
   const DEBT = 93001;
   const BIRTH = 1979, YEAR0 = 2026, HORIZON = 25;
+  const WIFE_BIRTH = 1983;               // 가정값: 2026년 43세
+  const LONG_H = 2074 - YEAR0;           // 본인 95세까지 자금 유지 점검용
   const TARGETS = [300000,400000,500000];
 
   const ranges = {rate:$('rRate'), re:$('rRe'), sale:$('rSale'), tax:$('rTax'),
-                  save:$('rSave'), edu:$('rEdu'), eduY:$('rEduY'), spend:$('rSpend')};
+                  save:$('rSave'), edu:$('rEdu'), eduY:$('rEduY'), spend:$('rSpend'),
+                  ret:$('rRet'), np:$('rNp'), npAge:$('rNpAge'), tp:$('rTp'), tpAge:$('rTpAge'),
+                  saveY:$('rSaveY'), moveY:$('rMoveY'), newHome:$('rNewHome'), moveCost:$('rMoveCost')};
+  const moveBox = $('cMove');
   const canvas = $('chart'), ctx = canvas.getContext('2d');
   const tooltip = $('tooltip');
   let model = null, hoverIdx = -1;
@@ -307,14 +401,49 @@ footer{
   }
   function age(y){ return YEAR0 + y - BIRTH; }
 
+  /* ── 공적연금 ── */
+  function tpNormalAge(retYear){            // 사학연금 퇴직 연도별 정상 개시 나이
+    if (retYear <= 2026) return 62;
+    if (retYear <= 2029) return 63;
+    if (retYear <= 2032) return 64;
+    return 65;
+  }
+  function pensions(p){
+    const npEarly = Math.max(0, 65 - p.npAge);
+    const npAmt = p.np * (1 - 0.06*npEarly);
+    const npStart = Math.max(BIRTH + p.npAge, p.ret);
+    const tpNormal = tpNormalAge(p.ret);
+    const tpEarly = Math.max(0, tpNormal - p.tpAge);
+    const tpAmt = p.tp * (1 - 0.05*Math.min(5, tpEarly));
+    const tpStart = Math.max(WIFE_BIRTH + p.tpAge, p.ret);
+    return {npAmt, npStart, npEarly, tpAmt, tpStart, tpEarly, tpNormal};
+  }
+  function pensionAt(year, pi){              // 해당 연도 연금 수령액 (연, 만원)
+    return ((year >= pi.npStart ? pi.npAmt : 0) + (year >= pi.tpStart ? pi.tpAmt : 0)) * 12;
+  }
+  /* 연금 반영 자립 필요 금융자산: 연금으로 못 덮는 생활비의 25배 + 연금 개시 전까지 비는 금액 */
+  function needAt(year, p, pi){
+    const gap = Math.max(0, p.spend - pi.npAmt - pi.tpAmt) * 12 * 25;
+    const bridge = 12 * (pi.npAmt*Math.max(0, pi.npStart - year) + pi.tpAmt*Math.max(0, pi.tpStart - year));
+    return Math.min(gap + bridge, p.spend*12*25);
+  }
+
   /* ── 시뮬레이션 ── */
-  function simulate(p){
+  function simulate(p, H){
+    H = H || HORIZON;
+    const pi = pensions(p);
     const rows = [];
-    let F = F0, h1 = HOME1, h2 = HOME2, debt = DEBT, sold = false;
-    rows.push({y:0, F, home:h1+h2, debt, nw:F+h1+h2-debt});
-    for(let y=1; y<=HORIZON; y++){
+    let F = F0, h1 = HOME1, h2 = HOME2, debt = DEBT, sold = false, depleted = -1;
+    rows.push({y:0, F, home:h1+h2, debt, nw:F+h1+h2-debt, pen:0, draw:0, moveCash:0});
+    for(let y=1; y<=H; y++){
+      const year = YEAR0 + y;
       const edu = (y-1) < p.eduY ? p.edu*Math.pow(1.05, y-1) : 0;
-      F = F*(1+p.rate) + (p.save - edu);
+      const retired = year >= p.ret;
+      const saving = !retired && y <= p.saveY;   // 은퇴 전이면서 저축 지속 기간 안
+      const pen = retired ? pensionAt(year, pi) : 0;
+      const draw = retired ? Math.max(0, p.spend*12 + edu - pen) : 0;
+      F = retired ? F*(1+p.rate) + pen - p.spend*12 - edu
+                  : F*(1+p.rate) + (saving ? p.save : 0) - edu;
       h1 = sold ? 0 : h1*(1+p.re);
       h2 = h2*(1+p.re);
       if (!sold && y === p.sale){
@@ -322,12 +451,25 @@ footer{
         F += proceeds - debt;
         debt = 0; h1 = 0; sold = true;
       }
-      rows.push({y, F, home:h1+h2, debt, nw:F+h1+h2-debt});
+      let moveCash = 0;
+      if (p.move && year === p.moveY){          // 집2 매도 → 새 집 매수, 차액은 금융자산으로
+        const newHome = p.newHome*Math.pow(1+p.re, y);
+        moveCash = h2*(1-p.moveCost) - newHome;
+        F += moveCash; h2 = newHome;
+      }
+      if (F < 0){ if (depleted < 0) depleted = year; F = 0; }
+      rows.push({y, F, home:h1+h2, debt, nw:F+h1+h2-debt, pen, draw, moveCash});
     }
+    rows.depleted = depleted;
+    rows.pi = pi;
     return rows;
   }
   function firstCross(rows, key, level){
     for(const r of rows){ if (r[key] >= level) return r.y; }
+    return -1;
+  }
+  function firstFi(rows, p){
+    for(const r of rows){ if (r.F >= needAt(YEAR0 + r.y, p, rows.pi)) return r.y; }
     return -1;
   }
 
@@ -336,7 +478,11 @@ footer{
       rate:+ranges.rate.value/100, re:+ranges.re.value/100,
       sale:+ranges.sale.value, tax:+ranges.tax.value/100,
       save:+ranges.save.value, edu:+ranges.edu.value, eduY:+ranges.eduY.value,
-      spend:+ranges.spend.value
+      spend:+ranges.spend.value,
+      ret:+ranges.ret.value, np:+ranges.np.value, npAge:+ranges.npAge.value,
+      tp:+ranges.tp.value, tpAge:+ranges.tpAge.value,
+      saveY:+ranges.saveY.value, move:moveBox.checked, moveY:+ranges.moveY.value,
+      newHome:+ranges.newHome.value, moveCost:+ranges.moveCost.value/100
     };
   }
 
@@ -350,7 +496,26 @@ footer{
     $('vEdu').textContent = p.edu.toLocaleString()+'만';
     $('vEduY').textContent = p.eduY+'년';
     $('vSpend').textContent = p.spend.toLocaleString()+'만';
-    Object.entries({rate:[7,20],re:[0,8],sale:[1,5],tax:[0,35],save:[0,10000],edu:[0,6000],eduY:[3,15],spend:[300,1500]})
+    $('vSaveY').textContent = p.saveY+'년 ('+(YEAR0+1)+'~'+(YEAR0+p.saveY)+')';
+    $('vMoveY').textContent = p.move ? p.moveY+'년' : '이사 안 함';
+    $('vNewHome').textContent = fmt(p.newHome);
+    $('vMoveCost').textContent = (p.moveCost*100).toFixed(1)+'%';
+    ['rMoveY','rNewHome','rMoveCost'].forEach(id=>{ $(id).disabled = !p.move; $(id).closest('.ctrl').style.opacity = p.move?1:.4; });
+    const pi = pensions(p);
+    $('vRet').textContent = p.ret+'년 ('+(p.ret-BIRTH)+'세)';
+    $('vNp').textContent = p.np.toLocaleString()+'만';
+    $('vNpAge').textContent = p.npAge+'세 ('+(BIRTH+p.npAge)+')'+(pi.npEarly?' −'+(pi.npEarly*6)+'%':'');
+    $('vTp').textContent = p.tp.toLocaleString()+'만';
+    $('vTpAge').textContent = p.tpAge+'세 ('+(WIFE_BIRTH+p.tpAge)+')'+(pi.tpEarly?' −'+(Math.min(5,pi.tpEarly)*5)+'%':'');
+    $('penAssume').innerHTML =
+      '국민연금 <b style="color:var(--txt-2)">'+pi.npStart+'년부터 월 '+Math.round(pi.npAmt).toLocaleString()+'만</b>'
+      + (pi.npEarly?' (조기 '+pi.npEarly+'년, '+(pi.npEarly*6)+'% 감액)':'')
+      + ' · 사학연금 <b style="color:var(--txt-2)">'+pi.tpStart+'년부터 월 '+Math.round(pi.tpAmt).toLocaleString()+'만</b>'
+      + ' ('+p.ret+'년 퇴직 시 정상 개시 '+pi.tpNormal+'세'+(pi.tpEarly?', 조기 '+Math.min(5,pi.tpEarly)+'년 '+(Math.min(5,pi.tpEarly)*5)+'% 감액':'')+').'
+      + ' 은퇴 후 매년 월 생활비 + 남은 교육비를 금융자산에서 인출하고, 연금 개시 후에는 그만큼 인출이 줄어듭니다.';
+    Object.entries({rate:[7,20],re:[0,8],sale:[1,5],tax:[0,35],save:[0,10000],edu:[0,6000],eduY:[3,15],spend:[300,1500],
+                    ret:[2028,2040],np:[0,300],npAge:[60,65],tp:[0,400],tpAge:[60,65],
+                    saveY:[1,20],moveY:[2028,2045],newHome:[50000,150000],moveCost:[0,10]})
       .forEach(([k,[mn,mx]])=>{
         const r = ranges[k];
         r.style.setProperty('--fill', ((r.value-mn)/(mx-mn)*100)+'%');
@@ -361,7 +526,15 @@ footer{
       '매각 시점 집1 예상가 <b style="color:var(--txt-2)">'+fmt(saleVal)+'</b> → 세금·비용 차감 후 '
       + '<b style="color:var(--txt-2)">'+fmt(saleVal*(1-p.tax))+'</b> → 부채 9.3억 전액 상환 → '
       + '<b style="color:var(--teal)">'+fmt(net)+'</b>이 금융자산으로 유입. '
-      + '교육비 첫해 '+p.edu.toLocaleString()+'만 → '+p.eduY+'년차 '+Math.round(p.edu*Math.pow(1.05,p.eduY-1)).toLocaleString()+'만.';
+      + '교육비 첫해 '+p.edu.toLocaleString()+'만 → '+p.eduY+'년차 '+Math.round(p.edu*Math.pow(1.05,p.eduY-1)).toLocaleString()+'만. '
+      + '연 '+p.save.toLocaleString()+'만 저축은 '+(YEAR0+Math.min(p.saveY, p.ret-YEAR0-1))+'년까지'
+      + (p.ret-YEAR0-1 < p.saveY ? ' (은퇴로 저축 기간보다 먼저 멈춤)' : '')+'.'
+      + (p.move ? (()=>{
+          const yi = p.moveY - YEAR0;
+          const h2v = HOME2*Math.pow(1+p.re, yi), nv = p.newHome*Math.pow(1+p.re, yi);
+          return ' '+p.moveY+'년 이사: 집2 '+fmt(h2v)+' 매도 → 새 집 '+fmt(nv)+' 매수, 거래비용 '+fmt(h2v*p.moveCost)
+            +' → <b style="color:var(--teal)">'+fmt(h2v*(1-p.moveCost)-nv)+'</b>이 금융자산으로 유입.';
+        })() : '');
   }
 
   /* ── 배너 + 목표 카드 ── */
@@ -375,17 +548,47 @@ footer{
       ? y50+'년 후 · 그 시점 금융자산 '+fmt(rows[y50].F)+' + 거주주택 '+fmt(rows[y50].home)
       : '수익률·저축액을 조정해 보세요';
 
-    const yFi = firstCross(rows,'F',fiNeed);
+    const pi = rows.pi;
+    const yFi = firstFi(rows, p);
+    const yFiOld = firstCross(rows,'F',fiNeed);
+    const oldTxt = yFiOld>=0 ? (YEAR0+yFiOld)+'년' : '미도달';
     const fiB = $('fiBanner');
     if (yFi>=0){
       fiB.classList.remove('fail');
-      $('fiMain').innerHTML = '<b>'+(YEAR0+yFi)+'년</b> ('+age(yFi)+'세) — 금융자산 '+fmt(fiNeed)+' 달성';
-      $('fiSub').textContent = '월 '+p.spend.toLocaleString()+'만원 = 연 '+fmt(p.spend*12)+' ÷ 4% 인출. 거주 주택은 생활비를 벌지 못하므로 제외한 기준.';
+      $('fiMain').innerHTML = '<b>'+(YEAR0+yFi)+'년</b> ('+age(yFi)+'세) — 연금 반영 필요 금융자산 '+fmt(needAt(YEAR0+yFi,p,pi))+' 달성';
+      $('fiSub').textContent = '연금 미반영(생활비 전액을 4% 인출) 기준이면 '+fmt(fiNeed)+' 필요 → '+oldTxt+'. 거주 주택은 제외한 기준.';
     } else {
       fiB.classList.add('fail');
-      $('fiMain').innerHTML = HORIZON+'년 내 <b>미도달</b> — 필요 금융자산 '+fmt(fiNeed);
-      $('fiSub').textContent = '월 '+p.spend.toLocaleString()+'만원 생활은 금융자산 '+fmt(fiNeed)+'이 필요합니다 (4% 룰).';
+      $('fiMain').innerHTML = HORIZON+'년 내 <b>미도달</b> — 연금 반영 필요 금융자산 '+fmt(needAt(p.ret,p,pi));
+      $('fiSub').textContent = '연금 미반영 기준 필요액은 '+fmt(fiNeed)+'. 생활비를 낮추거나 은퇴 연도를 늦춰 보세요.';
     }
+
+    /* 은퇴 후 현금흐름 */
+    const longRows = simulate(p, LONG_H);
+    const retRow = longRows.find(r=>YEAR0+r.y===p.ret) || longRows[0];
+    const preRet = longRows.find(r=>YEAR0+r.y===p.ret-1) || longRows[0];
+    const needRet = needAt(p.ret, p, pi);
+    const moveRow = p.move && p.moveY >= p.ret ? longRows.find(r=>YEAR0+r.y===p.moveY) : null;
+    const moveAdd = moveRow ? Math.max(0, moveRow.moveCash) : 0;   // 은퇴 이후 이사로 들어올 차익
+    const avail = preRet.F + moveAdd;
+    const firstPen = Math.min(pi.npStart, pi.tpStart);
+    const gapYears = Math.max(0, firstPen - p.ret);
+    const penTotal = pi.npAmt + pi.tpAmt;
+    const cover = p.spend>0 ? Math.min(1, penTotal/p.spend) : 0;
+    const dep = longRows.depleted;
+    const endRow = longRows[longRows.length-1];
+    $('penMain').innerHTML = p.ret+'년 은퇴 → '
+      + (gapYears>0 ? '<b>'+gapYears+'년</b> 연금 공백('+p.ret+'~'+(firstPen-1)+') 후 ' : '')
+      + '<b>'+Math.max(pi.npStart,pi.tpStart)+'년</b>부터 두 연금 합계 <b>월 '+Math.round(penTotal).toLocaleString()+'만</b>이 생활비 '
+      + p.spend.toLocaleString()+'만의 <b>'+Math.round(cover*100)+'%</b>를 충당';
+    const cells = [
+      ['본인 국민연금', '월 '+Math.round(pi.npAmt).toLocaleString()+'만', pi.npStart+'년 · '+(pi.npStart-BIRTH)+'세부터', ''],
+      ['아내 사학연금', '월 '+Math.round(pi.tpAmt).toLocaleString()+'만', pi.tpStart+'년 · 아내 '+(pi.tpStart-WIFE_BIRTH)+'세부터', ''],
+      [moveAdd ? '은퇴 직전 금융자산 + 이사 차익' : '은퇴 직전 금융자산', fmt(avail),
+        '필요 '+fmt(needRet)+(avail>=needRet?' · 충족':' · '+fmt(needRet-avail)+' 부족'), avail>=needRet?'ok':'bad'],
+      ['95세(2074)까지', dep<0?'유지':dep+'년 고갈', dep<0?'2074년 금융자산 '+fmt(endRow.F):'본인 '+(dep-BIRTH)+'세', dep<0?'ok':'bad']
+    ];
+    $('penGrid').innerHTML = cells.map(c=>'<div class="pen-cell"><div class="l">'+c[0]+'</div><div class="v '+c[3]+'">'+c[1]+'</div><div class="n">'+c[2]+'</div></div>').join('');
 
     $('targets').innerHTML = TARGETS.map(t=>{
       const y = firstCross(rows,'nw',t);
@@ -399,17 +602,18 @@ footer{
   function renderTable(p){
     const RATES = [0.07,0.10,0.12,0.15,0.20];
     const cur = p.rate;
-    let html = '<thead><tr><th>수익률</th><th>순자산 30억</th><th>순자산 40억</th><th>순자산 50억</th><th>자립 (금융 '+fmt(p.spend*12*25)+')</th></tr></thead><tbody>';
+    let html = '<thead><tr><th>수익률</th><th>순자산 30억</th><th>순자산 40억</th><th>순자산 50억</th><th>자립 (연금 반영)</th><th>자립 (연금 미반영)</th><th>95세 자금</th></tr></thead><tbody>';
+    const yCell = y => y>=0 ? (YEAR0+y)+' <span class="age">'+age(y)+'세</span>' : '<span style="color:var(--red)">미도달</span>';
     RATES.forEach(r=>{
-      const rows = simulate({...p, rate:r});
-      const cell = (key,lv)=>{
-        const y = firstCross(rows,key,lv);
-        return y>=0 ? (YEAR0+y)+' <span class="age">'+age(y)+'세</span>' : '<span style="color:var(--red)">미도달</span>';
-      };
+      const q = {...p, rate:r};
+      const rows = simulate(q);
+      const dep = simulate(q, LONG_H).depleted;
+      const cell = (key,lv)=> yCell(firstCross(rows,key,lv));
       const isCur = Math.abs(r-cur)<0.003;
       html += '<tr'+(isCur?' class="current"':'')+'><td>연 '+(r*100).toFixed(0)+'%'+(isCur?' ◀':'')+'</td>'
         + '<td>'+cell('nw',300000)+'</td><td>'+cell('nw',400000)+'</td><td>'+cell('nw',500000)+'</td>'
-        + '<td>'+cell('F',p.spend*12*25)+'</td></tr>';
+        + '<td>'+yCell(firstFi(rows,q))+'</td><td>'+cell('F',p.spend*12*25)+'</td>'
+        + '<td>'+(dep<0?'<span style="color:var(--teal)">유지</span>':'<span style="color:var(--red)">'+dep+' 고갈</span>')+'</td></tr>';
     });
     $('cmpTable').innerHTML = html+'</tbody>';
   }
@@ -459,6 +663,23 @@ footer{
     ctx.fillStyle='#e87461';ctx.font='600 10px "Noto Sans KR",sans-serif';ctx.textAlign='center';
     ctx.fillText('집1 매각·전액 상환',Math.max(sx,70),pad.t-5);
 
+    /* 은퇴 · 연금 개시 */
+    const pi = rows.pi;
+    const marks = [[p.ret,'은퇴','rgba(227,180,84,0.75)','#e3b454'],
+                   ...(p.move ? [[p.moveY,'이사','rgba(79,209,181,0.75)','#4fd1b5']] : []),
+                   [pi.npStart,'국민연금','rgba(91,141,239,0.7)','#8fb0f4'],
+                   [pi.tpStart,'사학연금','rgba(91,141,239,0.7)','#8fb0f4']];
+    marks.forEach(([yr,label,stroke,fill],i)=>{
+      const idx = yr - YEAR0;
+      if (idx<0 || idx>n-1) return;
+      const mx = X(idx);
+      ctx.save();ctx.setLineDash([2,4]);ctx.strokeStyle=stroke;ctx.lineWidth=1.1;
+      ctx.beginPath();ctx.moveTo(mx,pad.t+14);ctx.lineTo(mx,h-pad.b);ctx.stroke();ctx.restore();
+      ctx.fillStyle=fill;ctx.font='600 9.5px "Noto Sans KR",sans-serif';
+      ctx.textAlign = mx > w-60 ? 'right' : 'left';
+      ctx.fillText(label+" '"+String(yr%100).padStart(2,'0'), mx+(mx > w-60 ? -4 : 4), pad.t+26+i*13);
+    });
+
     /* 거주 부동산 */
     line(rows.map(r=>r.home),'rgba(91,141,239,0.8)',1.6);
     /* 금융자산 */
@@ -498,7 +719,10 @@ footer{
       +'<div class="tt-row"><span>순자산</span><b>'+fmt(r.nw)+'</b></div>'
       +'<div class="tt-row"><span>금융자산</span><b style="color:var(--teal)">'+fmt(r.F)+'</b></div>'
       +'<div class="tt-row"><span>부동산</span><b style="color:var(--blue)">'+fmt(r.home)+'</b></div>'
-      +(r.debt>0?'<div class="tt-row"><span>부채</span><b style="color:var(--red)">−'+fmt(r.debt)+'</b></div>':'');
+      +(r.debt>0?'<div class="tt-row"><span>부채</span><b style="color:var(--red)">−'+fmt(r.debt)+'</b></div>':'')
+      +(r.moveCash?'<div class="tt-row"><span>이사 차익 유입</span><b style="color:var(--teal)">'+fmt(r.moveCash)+'</b></div>':'')
+      +(r.pen>0?'<div class="tt-row"><span>연금 수령 (연)</span><b style="color:var(--blue)">'+fmt(r.pen)+'</b></div>':'')
+      +(r.draw>0?'<div class="tt-row"><span>자산 인출 (연)</span><b style="color:var(--red)">'+fmt(r.draw)+'</b></div>':'');
     tooltip.style.opacity=1;
     tooltip.style.left=Math.min(Math.max(px+14,0),rect.width-185)+'px';
     tooltip.style.top='14px';
@@ -519,6 +743,7 @@ footer{
     draw(rows,p);
   }
   Object.values(ranges).forEach(r=>r.addEventListener('input',update));
+  moveBox.addEventListener('change',update);
   window.addEventListener('resize',()=>{if(model)draw(model.rows,model.p);});
   update();
 })();
