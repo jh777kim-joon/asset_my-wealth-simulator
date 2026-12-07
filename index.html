@@ -169,6 +169,10 @@ footer{
   margin-top:20px;font-size:10.5px;color:var(--txt-3);line-height:1.8;
   border-top:1px solid var(--line);padding-top:12px;
 }
+.plan-nav{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+.plan-nav a{font-size:11.5px;color:var(--txt-2);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.plan-nav a.on{color:var(--bg);background:var(--gold);border-color:var(--gold);font-weight:700}
+.plan-nav a:hover{border-color:var(--gold)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -177,6 +181,7 @@ footer{
 
 <header>
   <div class="eyebrow">Personal Wealth & FI Simulator</div>
+  <nav class="plan-nav"><a class="on" href="./">Plan A · 2031 은퇴</a><a href="./planb.html">Plan B · 60세까지 근무</a></nav>
   <h1>순자산 23.9억 → <em>50억</em>, 그리고 진짜 자립의 거리</h1>
   <p class="sub">2년 후 집1 매각·전액 상환 시나리오 반영 — 수익률 7~20% 구간에서 목표 도달 시점을 계산합니다.</p>
 </header>
